@@ -1,0 +1,129 @@
+<!doctype html>
+<!-- Страница собрана из problems_analysis.md командой python3 tools/build.py -->
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>О чём говорят в Нячанге? Анализ чата «Нячанг Вьетнам»</title>
+  <meta name="description" content="Сводка по темам и сезонная динамика чата «Нячанг Вьетнам». Деньги, жильё, транспорт, море и другие вопросы. Период: $period.">
+  <meta name="theme-color" content="#fcf8ee">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="О чём говорят в Нячанге?">
+  <meta property="og:description" content="Как менялись главные темы русскоязычного чата «Нячанг Вьетнам». В выборке: $total.">
+  <link rel="icon" href="assets/sun.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script defer src="assets/report.js"></script>
+</head>
+<body id="overview">
+  <a class="skip" href="#topics">Перейти к данным</a>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></symbol>
+    <symbol id="graph" viewBox="0 0 24 24"><path d="M4 4v16h16M9 10v5m5-10v10m5-7v7"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+    <symbol id="messages" viewBox="0 0 24 24"><path d="M16 13a2 2 0 0 1-2 2H7l-4.5 3V5a2 2 0 0 1 2-2H14a2 2 0 0 1 2 2zM9 18v.5a1 1 0 0 0 1 1h7l4 2.5V10a2 2 0 0 0-2-2"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="wrap header-inner">
+      <a class="brand" href="#overview" aria-label="Нячанг — в начало">
+        <img src="assets/sun.svg" width="42" height="42" alt="">Нячанг
+      </a>
+      <nav id="nav" aria-label="Разделы отчёта">
+        <a href="#overview">Обзор</a>
+        <a href="#season">Сезонность</a>
+        <a href="#problems">Топ-10 проблем</a>
+        <a href="#events">Хроника</a>
+        <a href="#findings">Выводы</a>
+      </nav>
+      <a class="download" href="problems_analysis.md" download title="Скачать исходный отчёт в Markdown (.md)">
+        <svg class="icon" aria-hidden="true"><use href="#download"/></svg>
+        <span>Скачать<span class="wide"> отчёт</span></span><span class="sr-only"> в формате Markdown</span>
+      </a>
+      <button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Меню разделов" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="wrap">
+        <p class="eyebrow">
+          <svg width="26" height="18" viewBox="0 0 30 20" aria-hidden="true"><rect width="30" height="20" rx="3" fill="#e84437"/><path d="m15 3.4 3.9 12-10.2-7.5h12.6l-10.2 7.5Z" fill="#ffdf4c"/></svg>
+          Аналитика чата
+        </p>
+        <h1>О чём говорят <br>в Нячанге?</h1>
+        <p class="intro">Главные темы и сезонные проблемы участников русскоязычного чата «Нячанг Вьетнам».</p>
+        <div class="stats">
+          <span><svg class="icon" aria-hidden="true"><use href="#messages"/></svg>$total</span>
+          <span><svg class="icon" aria-hidden="true"><use href="#calendar"/></svg><span class="period-long">$period</span><span class="period-short">$short_period</span></span>
+        </div>
+      </div>
+      <img class="coast" src="assets/bay.svg" alt="" fetchpriority="high">
+    </div>
+
+    <section class="wrap block" id="topics" aria-labelledby="topics-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="topics-heading">Сводка по темам</h2>
+          $topic_note
+        </div>
+        $switch
+      </div>
+      $topics
+    </section>
+
+    <section class="wrap block" id="season" aria-labelledby="season-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="season-heading">Сезонная динамика</h2>
+          <p>Тематические сообщения по месяцам. Данные за март и декабрь неполные.</p>
+        </div>
+        $switch
+      </div>
+      $months
+      <h3>Когда чаще обсуждали проблемы</h3>
+      $peaks
+    </section>
+
+    <section class="wrap block" id="problems" aria-labelledby="problems-heading">
+      <div class="section-head">
+        <h2 id="problems-heading">Топ-10 проблем</h2>
+        <button class="expand" type="button" hidden>Раскрыть все</button>
+      </div>
+      <p class="context">В этом разделе приведены мнения и цитаты участников чата. Цены, правила въезда и другие условия могли измениться.</p>
+      $problems
+    </section>
+
+    <section class="wrap block" id="events" aria-labelledby="events-heading">
+      <h2 id="events-heading">Хроника событий</h2>
+      $events
+    </section>
+
+    <section class="wrap block" id="findings" aria-labelledby="findings-heading">
+      <h2 id="findings-heading">Ключевые выводы</h2>
+      $findings
+    </section>
+
+    <aside class="wrap method">
+      <details>
+        <summary>Как проводился анализ <svg class="icon" aria-hidden="true"><use href="#down"/></svg></summary>
+        <div class="copy">
+          $meta
+          <p>Числа показывают, как часто участники чата обсуждали тему. По ним нельзя определить, сколько людей столкнулось с проблемой в городе.</p>
+          $source
+          <a href="problems_analysis.md" download>Скачать исходный отчёт (.md)</a>
+        </div>
+      </details>
+    </aside>
+  </main>
+  <footer>
+    <div class="wrap">
+      <span>Нячанг, Вьетнам · 2026</span>
+      <a href="#overview">Наверх <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7"/></svg></a>
+    </div>
+  </footer>
+</body>
+</html>
